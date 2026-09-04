@@ -1,0 +1,122 @@
+/* ============================
+   TASK CARD
+============================= */
+
+.task-card{
+    background:#F8F3EF;
+    border:2px solid #9A8678;
+    border-radius:12px;
+    padding:30px;
+}
+
+/* ============================
+   TITLE
+============================= */
+
+.task-card h2{
+    color:#202940;
+    margin-bottom:5px;
+}
+
+.task-card p{
+    color:#9A8678;
+    margin-bottom:25px;
+}
+
+/* ============================
+   FORM
+============================= */
+
+.task-card .form-group{
+    margin-bottom:20px;
+}
+
+.task-card label{
+    color:#4B4038;
+    font-weight:600;
+    margin-bottom:8px;
+    display:block;
+}
+
+/* ============================
+   INPUT
+============================= */
+
+.task-card .form-control{
+    border:1px solid #9A8678;
+    border-radius:6px;
+    background:#fff;
+}
+
+.task-card .form-control:focus{
+    border-color:#202940;
+    box-shadow:none;
+}
+
+.task-card textarea{
+    resize:vertical;
+}
+
+/* ============================
+   BUTTON
+============================= */
+
+.button-group{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:30px;
+}
+
+/* Back */
+
+.btn-back{
+    background:#202940;
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.btn-back:hover{
+    background:#4B4038;
+    color:white;
+    text-decoration:none;
+}
+
+/* Save */
+
+.btn-save{
+    background:#CAAA98;
+    color:#202940;
+    border:none;
+    padding:10px 20px;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.btn-save:hover{
+    background:#9A8678;
+    color:white;
+}
+
+/* ============================
+   RESPONSIVE
+============================= */
+
+@media(max-width:768px){
+
+.button-group{
+    flex-direction:column;
+    gap:15px;
+    align-items:stretch;
+}
+
+.btn-back,
+.btn-save{
+    width:100%;
+    text-align:center;
+}
+
+}
