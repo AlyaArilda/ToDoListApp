@@ -1,58 +1,232 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ToDoList App (Backend project)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based RESTful API for managing personal tasks with authentication, task filtering, searching, sorting, and pagination.
+This project was built to practice backend development using Laravel, RESTful API architecture, Laravel Sanctum, Eloquent ORM, API Resources, and request validation.
 
-## About Laravel
+# Overview
+ToDo List API provides a backend system for users to create and manage their own tasks.
+Each authenticated user can manage their tasks with features such as:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+ Creating tasks
+ Viewing tasks
+ Updating tasks
+ Deleting tasks
+ Filtering by status
+ Filtering by priority
+ Searching by title or description
+ Sorting by creation date
+ Paginating task results
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The API uses Laravel Sanctum for authentication and ensures that task operations are performed within the authenticated user's data.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+# Features
+# Authentication
+ User registration
+ User login
+ Token-based authentication with Laravel Sanctum
+ User logout
+ Retrieve authenticated user
 
-## Learning Laravel
+# Task Management
+ Create a task
+ View user's tasks
+ View a specific task
+ Update a task
+ Delete a task
+ Assign tasks to authenticated users
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+# Task Filtering & Search
+Tasks can be filtered by:
+ Status
+ Priority
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Tasks can also be searched using:
+ Title
+ Description
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+# Sorting
+Task results can be sorted by creation date:
+ Latestt
+ Oldest
 
-## Agentic Development
+# Pagination
+Task lists use pagination with 10 tasks per page.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+# User Management
+Authenticated users can access user-related API resources, including:
+ List users
+ Create users
+ View a user with their tasks
+ Update user information
+ Delete users
 
-```bash
-composer require laravel/boost --dev
+# Tech Stack
+ PHP
+ Laravel
+ Laravel Sanctum
+ Eloquent ORM
+ RESTful API
+ Laravel API Resources
+ Form Request Validation
+ MySQL
+ Postman
+ Git & GitHub
 
-php artisan boost:install
-```
+# Authentication Flow
+The authentication flow uses Laravel Sanctum API tokens:
+Register -> Login -> Generate API Token -> Send Bearer Token -> Access Protected Endpoints
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Protected endpoints require:
+Authorization: Bearer YOUR_TOKEN
+Accept: application/json
 
-## Contributing
+# API Endpoints
+# Authentication:
+Post= /api/register -> Register a new user           
+Post= /api/login    -> Login and receive API token   
+Post= /api/logout-> Logout
+GET=  /api/user  -> Get authenticated user        
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Tasks
+All task endpoints require authentication.
+GET= /api/task -> Get authenticated user's tasks
+POST= /api/task -> Create a new task
+GET= /api/task/{id} -> Get a specific task          
+PUT/PATCH= /api/task/{id} -> Update a task                
+DELETE= /api/task/{id} -> Delete a task                
 
-## Code of Conduct
+# Task Query Parameters
+The task endpoint supports filtering, searching, and sorting.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Filter by Status
+GET /api/task?status=completed
 
-## Security Vulnerabilities
+## Filter by Priority
+GET /api/task?priority=high
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Search Tasks
+Searches through both the task title and description.
+GET /api/task?search=Laravel
 
-## License
+## Sort by Latest
+GET /api/task?sort=latest
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Sort by Oldest
+GET /api/task?sort=oldest
+
+## Combine Parameters
+The query parameters can also be combined.
+GET /api/task?status=pending&priority=high&sort=latest
+
+# Pagination
+Tasks are automatically paginated with 10 tasks per page.
+GET /api/task?page=2
+
+# User Endpoints
+User management endpoints require authentication: 
+GET= /api/user -> Get all users           
+POST= /api/user -> Create a user            
+GET= /api/user/{id}-> Get user with their tasks |
+PUT/PATCH= /api/user/{id} -> Update user             
+DELETE= /api/user/{id} -> Delete user          
+
+# Task Query Flow
+The task listing endpoint processes queries in the following order:
+text
+Authenticated User
+- User's Tasks
+- Filter by Status
+- Filter by Priority
+- Sort by Created Date
+- Search Title / Description
+- Pagination
+- Task Resource Response
+
+# Main Components
+AuthController
+Handles:
+ Registration
+ Login
+ Logout
+ Sanctum token generation
+
+TaskController
+Handles:
+ Task CRUD
+ Filtering
+ Searching
+ Sorting
+ Pagination
+ User-specific task access
+
+UserController
+Handles user resource operations and retrieving a user's related tasks
+
+StoreTaskRequest & UpdateTaskRequest
+Handle task request validation.
+
+# Installation
+1. Clone the repository
+git clones://github.com/AlyaArilda/ToDoListApp.git
+2. Enter the project directory
+cd ToDoListApp
+3. Install PHP dependencies
+composer install
+4. Install frontend dependencies
+npm install
+5. Create the environment file
+cp .env.example .env
+6. Generate application key
+php artisan key:generate
+7. Configure the database
+Update the database configuration in .env:
+DB_DATABASE=
+DB_USERNAME=
+DB_PASSWORD=
+8. Run migrations
+php artisan migrate
+9. Start the Laravel server
+php artisan serve
+The API will be available at:
+text://127.0.0.1:8000
+
+# API Testing
+The API can be tested using Postman.
+Recommended testing flow:
+Register -> Login -> Copy API Token -> Set Bearer Token -> Create / Read / Update / Delete Tasks -> Filter / Search / Sort / Paginate
+
+# Backend Concepts Demonstrated
+This project demonstrates practical experience with:
+ RESTful API development
+ Laravel Sanctum authentication
+ API middleware
+ Eloquent ORM
+ Model relationships
+ CRUD operations
+ Form Request validation
+ API Resources
+ Query parameters
+ Filtering
+ Searching
+ Sorting
+ Pagination
+ User-scoped data access
+ JSON API responses
+
+# What I Learned
+Through this project, I gained hands-on experience in:
+ Building RESTful APIs using Laravel
+ Implementing token-based authentication
+ Protecting API routes with Sanctum middleware
+ Working with Eloquent relationships
+ Creating reusable API Resources
+ Separating request validation from controllers
+ Building flexible query-based filtering and search
+ Implementing pagination for API responses
+ Managing user-specific data
+
+# Project Status
+Completed — Backend API Project
+
+This project was created as a backend development project to practice building a RESTful task management API with authentication and user-specific data management.
+
